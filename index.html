@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Perplexity Clone</title>
+    <link rel="stylesheet" href="styles.css">
+    <!-- Phosphor Icons for modern, clean icons similar to Perplexity -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <nav class="nav-top">
+                <a href="#" class="nav-item active">
+                    <i class="ph ph-magnifying-glass"></i>
+                    <span>Search</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-monitor"></i>
+                    <span>Computer</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <a href="#" class="nav-item new-thread">
+                    <i class="ph ph-plus"></i>
+                    <span>New thread</span>
+                </a>
+                
+                <div class="nav-divider"></div>
+                
+                <a href="#" class="nav-item">
+                    <i class="ph ph-clock-counter-clockwise"></i>
+                    <span>History</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-compass"></i>
+                    <span>Discover</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-squares-four"></i>
+                    <span>Spaces</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-chart-line-up"></i>
+                    <span>Finance</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <i class="ph ph-heartbeat"></i>
+                    <span>Health</span>
+                </a>
+                
+                <a href="#" class="nav-item more-item">
+                    <i class="ph ph-dots-three"></i>
+                    <span>More</span>
+                </a>
+            </nav>
+
+            <div class="nav-bottom">
+                <div class="recent-section">
+                    <h3 class="recent-title">Recent</h3>
+                    <p class="recent-empty">Recent and active threads will appear here.</p>
+                </div>
+                
+                <a href="#" class="nav-item sign-in">
+                    <div class="avatar-icon">
+                        <i class="ph ph-user"></i>
+                    </div>
+                    <span>Sign In</span>
+                    <i class="ph ph-caret-right chevron-icon"></i>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div id="center-wrapper" class="center-wrapper">
+                <div id="logo-container" class="logo-container">
+                    <span class="logo-text">perplexity</span>
+                </div>
+
+                <div id="chat-container" class="chat-container"></div>
+
+                <!-- Upload status banner (hidden by default) -->
+                <div id="upload-status" class="upload-status hidden"></div>
+
+                <div class="search-container">
+                    <div class="search-box">
+                        <textarea id="search-input" class="search-input" placeholder="Ask anything, or upload a PDF to chat with it..." rows="1"></textarea>
+                        
+                        <div class="search-controls">
+                            <div class="controls-left">
+                                <!-- Hidden file input -->
+                                <input type="file" id="pdf-file-input" accept=".pdf" style="display: none;">
+                                <!-- Upload PDF button -->
+                                <button id="upload-btn" class="btn-icon" title="Upload PDF">
+                                    <i class="ph ph-paperclip"></i>
+                                </button>
+                                <button class="btn-pill">
+                                    <i class="ph ph-file-pdf"></i>
+                                    <span id="doc-count-label">No docs</span>
+                                </button>
+                            </div>
+                            
+                            <div class="controls-right">
+                                <button class="btn-text">
+                                    <span>Gemini 2.5 Flash</span>
+                                    <i class="ph ph-caret-down"></i>
+                                </button>
+                                <button class="btn-icon">
+                                    <i class="ph ph-microphone"></i>
+                                </button>
+                                <button id="send-btn" class="btn-primary-icon">
+                                    <i class="ph ph-arrow-right"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="suggestions-container" class="suggestions-container">
+                    <div class="suggestions-header">
+                        <i class="ph ph-monitor"></i>
+                        <span>Try Computer</span>
+                    </div>
+                    
+                    <div class="chips-container">
+                        <button class="chip active">
+                            <i class="ph ph-list-dashes"></i>
+                            Organise my life
+                        </button>
+                        <button class="chip">
+                            <i class="ph ph-eye"></i>
+                            Monitor the situation
+                        </button>
+                        <button class="chip">
+                            <i class="ph ph-lightbulb"></i>
+                            Help me learn
+                        </button>
+                        <button class="chip">
+                            <i class="ph ph-briefcase"></i>
+                            Build a business
+                        </button>
+                    </div>
+                    
+                    <ul class="suggestion-list">
+                        <li>Set up a weekly review system every Sunday</li>
+                        <li>Sort my tasks and prioritise this week</li>
+                        <li>Plan a trip with full itinerary and bookings</li>
+                        <li>Redesign my schedule around priorities</li>
+                        <li>Create a budget tracker from my spending</li>
+                    </ul>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
